@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wingo 1-Min Engine</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: #fff;
+    text-align: center;
+}
+
+.container {
+    max-width: 400px;
+    margin: auto;
+    padding: 15px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.timer {
+    font-size: 28px;
+    color: #facc15;
+}
+
+.period {
+    font-size: 16px;
+    color: #38bdf8;
+    margin-top: 5px;
+}
+
+.number {
+    font-size: 60px;
+    margin-top: 10px;
+}
+
+.result {
+    font-size: 22px;
+    margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🔥 Wingo 1-Min Engine</h2>
+
+    <div class="card">
+        ⏱️ Timer
+        <div id="timer" class="timer">60</div>
+        <div id="period" class="period">Period: -</div>
+    </div>
+
+    <div class="card">
+        🎯 Result
+        <div id="number" class="number">-</div>
+        <div id="bs" class="result"></div>
+        <div id="color" class="result"></div>
+    </div>
+
+</div>
+
+<script>
+
+// ⏱️ TIMER
+let time = 60;
+
+// 🔢 START PERIOD (BigInt for accuracy)
+let currentPeriod = BigInt("20260425100011068");
+
+// 🎲 GENERATE RESULT
+function generateResult() {
+
+    // Increase period
+    currentPeriod += 1n;
+
+    // Random number (0-9)
+    let num = Math.floor(Math.random() * 10);
+
+    // BIG / SMALL
+    let bs = num >= 5 ? "BIG" : "SMALL";
+
+    // COLOR
+    let color = "";
+    if (num == 0 || num == 5) {
+        color = "VIOLET";
+    } else if (num % 2 == 0) {
+        color = "RED";
+    } else {
+        color = "GREEN";
+    }
+
+    // UPDATE UI
+    document.getElementById("number").innerText = num;
+    document.getElementById("bs").innerText = bs;
+    document.getElementById("color").innerText = color;
+    document.getElementById("period").innerText =
+        "Period: " + currentPeriod.toString();
+}
+
+// ⏱️ TIMER LOOP (1 MIN)
+setInterval(function() {
+
+    document.getElementById("timer").innerText = time;
+    time--;
+
+    if (time < 0) {
+        time = 60;
+        generateResult();
+    }
+
+}, 1000);
+
+// 🚀 FIRST LOAD
+generateResult();
+
+</script>
+
+</body>
+</html>
